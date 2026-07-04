@@ -1,0 +1,244 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* LG — tema claro: fondo #F8F8FB, sidebar blanco, acento azul–violeta */
+
+@layer base {
+  :root {
+    --background: 240 33% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 252 75% 58%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 240 20% 96%;
+    --secondary-foreground: 222 40% 20%;
+
+    --muted: 240 18% 95%;
+    --muted-foreground: 220 9% 46%;
+
+    --accent: 234 85% 58%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 252 75% 58%;
+
+    --radius: 0.625rem;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 15% 35%;
+    --sidebar-primary: 252 75% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 25% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 252 75% 58%;
+    --sidebar-muted: 220 9% 55%;
+
+    --success: 152 55% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 45%;
+    --warning-foreground: 0 0% 100%;
+    --info: 234 80% 52%;
+    --info-foreground: 0 0% 100%;
+
+    --brand-blue: 234 85% 55%;
+    --brand-purple: 262 72% 58%;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 40% 9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 40% 9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 252 75% 62%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 32% 14%;
+    --secondary-foreground: 210 40% 96%;
+
+    --muted: 222 28% 14%;
+    --muted-foreground: 215 16% 65%;
+
+    --accent: 234 85% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 24% 18%;
+    --input: 222 24% 18%;
+    --ring: 252 75% 62%;
+
+    --sidebar-background: 222 47% 5%;
+    --sidebar-foreground: 220 15% 78%;
+    --sidebar-primary: 252 75% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 32% 12%;
+    --sidebar-accent-foreground: 210 40% 96%;
+    --sidebar-border: 222 24% 14%;
+    --sidebar-ring: 252 75% 62%;
+    --sidebar-muted: 220 10% 55%;
+
+    --success: 152 50% 42%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 85% 50%;
+    --warning-foreground: 0 0% 100%;
+    --info: 234 80% 58%;
+    --info-foreground: 0 0% 100%;
+
+    --brand-blue: 234 85% 58%;
+    --brand-purple: 262 72% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .login-bg {
+    background:
+      radial-gradient(ellipse 70% 45% at 50% -10%, hsl(var(--brand-purple) / 0.12), transparent),
+      radial-gradient(ellipse 50% 35% at 100% 80%, hsl(var(--brand-blue) / 0.08), transparent),
+      hsl(var(--background));
+  }
+
+  .dark .login-bg {
+    background:
+      radial-gradient(ellipse 70% 45% at 50% -10%, hsl(var(--brand-purple) / 0.22), transparent),
+      radial-gradient(ellipse 50% 35% at 100% 80%, hsl(var(--brand-blue) / 0.15), transparent),
+      hsl(var(--background));
+  }
+
+  .btn-gradient {
+    background: linear-gradient(
+      135deg,
+      hsl(var(--brand-blue)) 0%,
+      hsl(var(--brand-purple)) 100%
+    );
+    color: white;
+    border: none;
+    box-shadow: 0 2px 8px hsl(var(--brand-purple) / 0.25);
+  }
+  .btn-gradient:hover:not(:disabled) {
+    opacity: 0.95;
+    filter: brightness(1.03);
+    box-shadow: 0 4px 12px hsl(var(--brand-purple) / 0.3);
+  }
+
+  .sidebar-nav-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200;
+    color: hsl(var(--sidebar-foreground));
+  }
+  .sidebar-nav-item:hover {
+    background: hsl(var(--sidebar-accent));
+    color: hsl(var(--sidebar-accent-foreground));
+  }
+  .sidebar-nav-item.active {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--brand-blue)) 0%,
+      hsl(var(--brand-purple)) 100%
+    );
+    color: white;
+    box-shadow: 0 2px 8px hsl(var(--brand-purple) / 0.25);
+  }
+  .sidebar-nav-item.active svg {
+    color: white;
+  }
+
+  .stat-card {
+    @apply bg-card rounded-xl border border-border p-6 shadow-sm transition-shadow hover:shadow-md;
+  }
+
+  .data-table {
+    @apply w-full bg-card rounded-xl border border-border shadow-sm overflow-hidden;
+  }
+  .data-table th {
+    @apply px-5 py-3.5 text-left text-xs font-semibold uppercase tracking-wider text-muted-foreground bg-muted/60;
+  }
+  .data-table td {
+    @apply px-5 py-4 text-sm border-t border-border;
+  }
+
+  .badge-active {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background: hsl(152 55% 38% / 0.12);
+    color: hsl(152 55% 32%);
+  }
+  .dark .badge-active {
+    background: hsl(152 50% 42% / 0.2);
+    color: hsl(152 55% 72%);
+  }
+  .badge-inactive {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background: hsl(var(--destructive) / 0.1);
+    color: hsl(var(--destructive));
+  }
+  .badge-admin {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    background: hsl(var(--primary) / 0.12);
+    color: hsl(var(--primary));
+  }
+
+  .page-header {
+    @apply flex items-center justify-between mb-6;
+  }
+  .page-title {
+    @apply text-2xl font-bold text-foreground;
+  }
+
+  .page-actions {
+    @apply flex flex-col sm:flex-row gap-2 w-full sm:w-auto shrink-0;
+  }
+
+  .filter-bar {
+    @apply flex flex-col sm:flex-row flex-wrap gap-3 mb-5;
+  }
+
+  .filter-bar [data-filter-select] {
+    @apply w-full sm:w-40 md:w-48;
+  }
+
+  .stack-card {
+    @apply bg-card border border-border rounded-xl p-4 space-y-3 shadow-sm;
+  }
+
+  .stack-row {
+    @apply flex flex-col gap-1 py-2 border-b border-border last:border-0 sm:flex-row sm:items-start sm:justify-between sm:gap-4;
+  }
+
+  .stack-label {
+    @apply text-xs font-medium text-muted-foreground uppercase tracking-wide shrink-0 sm:w-36;
+  }
+
+  .stack-value {
+    @apply text-sm text-foreground break-words min-w-0;
+  }
+}

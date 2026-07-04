@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LG - Gestión de accesos</title>
+    <meta name="description" content="Plataforma de gestión de accesos y contraseñas" />
+    <meta name="author" content="LG" />
+    <meta property="og:title" content="LG - Gestión de accesos" />
+    <meta property="og:description" content="Plataforma de gestión de accesos y contraseñas" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="LG - Gestión de accesos" />
+  </head>
+  <body>
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('lg-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
